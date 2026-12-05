@@ -1,0 +1,20 @@
+Move to a single Hermes
+An older Hermes server is running on this computer. Phones and browsers that use it talk to a second copy of Hermes.
+Hermes itself takes over its address.
+Everyone signs in once more afterwards.
+Browsers get the new Hermes web app instead of this dashboard page.
+Hermes is set up to start by itself when this computer starts.
+The address is unavailable for a few seconds during the switch.
+If anything goes wrong, everything is put back the way it was.
+This server cannot be moved from here. Automatic migration is not available on Windows. Run the steps below in PowerShell or Command Prompt, one line at a time; `hermes -p default gateway install` asks how to start the gateway.
+Follow these steps:
+1. hermes -p default webapp --build-only
+2. hermes -p default config set webapp.enabled true
+3. hermes -p default config set webapp.host 127.0.0.1
+4. hermes -p default config set webapp.port 9119
+5. taskkill /PID 2124 /T /F
+6. and remove whatever starts it at sign-in
+7. hermes -p default gateway status
+8. then by what it prints: 'Gateway is not running' (no service installed) -> hermes -p default gateway install; 'No gateway process detected' -> hermes -p default gateway start; 'Gateway process running' or 'Running manually' -> hermes -p default gateway restart
+9. the gateway takes a few seconds to serve the address: if the next line prints 'The gateway is not running', wait 5 seconds and run it again
+10.hermes -p default webapp --status

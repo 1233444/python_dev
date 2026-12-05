@@ -1,0 +1,4 @@
+# Date & Time Display Application
+# No external dependencies - uses Python standard library only
+
+# Add new packages here as features are implemented
