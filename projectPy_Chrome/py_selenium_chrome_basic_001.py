@@ -14,7 +14,14 @@ driver = webdriver.Chrome(service=service)
 driver.get(website)
 
 # Verify the page loaded correctly
-print(f"Page title: {driver.title}")
+print(f"Page title: {driver.title}")  
+
+# Find all <span> elements with specific CSS class (group-hover, underline, truncate)
+# Using XPath to filter by class attribute
+spans = driver.find_elements('xpath', '//span[contains(@class, "group-hover") and contains(@class, "underline") and contains(@class, "truncate")]')
+
+for span in spans:
+    print(span.text)  
 
 # Optional: Take a screenshot to verify
 # driver.save_screenshot("screenshot.png")
