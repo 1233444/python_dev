@@ -1,5 +1,6 @@
 import time
 from selenium import webdriver
+import pandas as pd
 
 website = "https://ollama.com/rafw007"
 path = r"C:\Users\hotkt\Documents\GitHub\python_dev\projectPy_Chrome\chromedriver-win64\chromedriver.exe"
